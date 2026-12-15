@@ -17,6 +17,7 @@ def generate_customer(customer_number):
         "email": f"{first_name}.{last_name}@example.com".lower(),
         "city": fake.city(),
         "kyc_status": np.random.choice(["VERIFIED","PENDING","REJECTED"],p = [0.85, 0.12, 0.03]),
+        "phone": "+91 " + fake.random_element(["6", "7", "8", "9"]) + fake.numerify("#########"),
         "created_at": fake.date_time_between(start_date="-6y", end_date="now"),
         "date_of_birth": fake.date_of_birth(minimum_age=18, maximum_age=80),
     }
@@ -28,8 +29,5 @@ df['date_of_birth'] = pd.to_datetime(df['date_of_birth'])
 # print(df["date_of_birth"].dt.year.min())
 # print(df["kyc_status"].value_counts())
 print(df.head())
-print(df.shape)
-print(df.dtypes)
-print(df["created_at"].min())
-print(df["created_at"].max())
-print(df["created_at"].dtype)
+print(df["phone"].head())
+print(df["phone"].str.len().value_counts())
