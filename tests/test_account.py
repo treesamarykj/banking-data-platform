@@ -27,3 +27,17 @@ def test_accounts_not_opened_before_customer_created():
     accounts = pd.DataFrame(generate_accounts(customers))
     merged = accounts.merge(customers[["customer_id", "created_at"]], on="customer_id")
     assert (merged["opened_at"] >= merged["created_at"]).all()
+
+def test_only_closed_accounts_have_closed_at():
+    customers = generate_customers(100)
+    accounts = pd.DataFrame(generate_accounts(customers))
+    closed = accounts["status"] == "CLOSED"
+    assert accounts.loc[closed, "closed_at"].notna().all()
+    assert accounts.loc[~closed, "closed_at"].isna().all()
+
+
+def test_closed_at_after_opened_at():
+    customers = generate_customers(100)
+    accounts = pd.DataFrame(generate_accounts(customers))
+    closed = accounts[accounts["status"] == "CLOSED"]
+    assert (closed["closed_at"] >= closed["opened_at"]).all()

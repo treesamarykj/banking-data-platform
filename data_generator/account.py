@@ -11,6 +11,7 @@ def generate_account(account_number, customer_id, customer_created_at):
     status = np.random.choice(["ACTIVE", "DORMANT", "CLOSED"], p=[0.88, 0.08, 0.04])
     opened_at = fake.date_time_between(start_date=customer_created_at, end_date="now")
     balance = 0.0 if status == "CLOSED" else round(float(np.random.lognormal(mean=9, sigma=1.2)), 2)
+    closed_at = fake.date_time_between(start_date=opened_at, end_date="now") if status == "CLOSED" else None
     return {
         "account_id": f"A{account_number:07d}",
         "customer_id": customer_id,
@@ -18,6 +19,7 @@ def generate_account(account_number, customer_id, customer_created_at):
         "status": status,
         "opened_at": opened_at,
         "balance": balance,
+        "closed_at": closed_at,
     }
 
 
@@ -44,3 +46,5 @@ if __name__ == "__main__":
 
     orphans = ~accounts_df["customer_id"].isin(customers["customer_id"])
     print("Orphan accounts:", orphans.sum())
+
+    print(accounts_df[accounts_df["status"] == "CLOSED"].head(3))
