@@ -6,7 +6,8 @@ import pandas as pd
 def test_account_ids_are_unique():
     customers = generate_customers(100)
     accounts = pd.DataFrame(generate_accounts(customers))
-    # your assertion here, like the customer ID test
+    assert accounts["account_id"].is_unique
+
 
 def test_no_orphan_accounts():
     customers = generate_customers(100)
