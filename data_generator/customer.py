@@ -1,6 +1,8 @@
 from faker import Faker
 import pandas as pd
 import numpy as np
+import os
+
 
 Faker.seed(42)
 np.random.seed(42)
@@ -23,11 +25,13 @@ def generate_customer(customer_number):
     }
 
 
-customers = [generate_customer(n) for n in range(1, 1001)]
-df = pd.DataFrame(customers)
-df['date_of_birth'] = pd.to_datetime(df['date_of_birth'])
-# print(df["date_of_birth"].dt.year.min())
-# print(df["kyc_status"].value_counts())
-print(df.head())
-print(df["phone"].head())
-print(df["phone"].str.len().value_counts())
+def generate_customers(n):
+    return pd.DataFrame([generate_customer(i) for i in range(1, n + 1)])
+
+
+if __name__ == "__main__":
+    df = generate_customers(1000)
+    df["date_of_birth"] = pd.to_datetime(df["date_of_birth"])
+    os.makedirs("data", exist_ok=True)
+    df.to_csv("data/customers.csv", index=False)
+    print("Saved", len(df), "customers")
