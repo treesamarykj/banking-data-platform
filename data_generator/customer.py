@@ -32,6 +32,6 @@ def generate_customers(n):
 if __name__ == "__main__":
     df = generate_customers(1000)
     df["date_of_birth"] = pd.to_datetime(df["date_of_birth"])
-    os.makedirs("data", exist_ok=True)
-    df.to_csv("data/customers.csv", index=False)
-    print("Saved", len(df), "customers")
+    # os.makedirs("data", exist_ok=True)
+    # df.to_csv("data/customers.csv", index=False)
+    # print("Saved", len(df), "customers")
