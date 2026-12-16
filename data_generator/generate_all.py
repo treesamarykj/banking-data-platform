@@ -17,8 +17,16 @@ def save_csv(customers, accounts, transactions):
     accounts.to_csv("data/accounts.csv", index=False)
     transactions.to_csv("data/transactions.csv", index=False)
 
+def save_parquet(customers, accounts, transactions):
+    customers.to_parquet("data/customers.parquet", index=False)
+    accounts.to_parquet("data/accounts.parquet", index=False)
+    transactions.to_parquet("data/transactions.parquet", index=False)
+    
+
 if __name__ == "__main__":
     customers, accounts, transactions = generate_all(1000)
     print(customers.shape, accounts.shape, transactions.shape)
     save_csv(customers,accounts,transactions)
-    print("Saved 3 files!")
+    print("Saved 3 csv files!")
+    save_parquet(customers,accounts,transactions)
+    print("Saved 3 parquet files!")
