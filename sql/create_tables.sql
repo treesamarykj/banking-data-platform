@@ -30,3 +30,5 @@ CREATE TABLE IF NOT EXISTS transactions(
     txn_timestamp TIMESTAMP,
     FOREIGN KEY (account_id) REFERENCES accounts(account_id)
 );
+
+
