@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS accounts(
     opened_at TIMESTAMP,
     balance	NUMERIC(14,2),
     closed_at TIMESTAMP,
+    last_updated_ts TIMESTAMP DEFAULT now(),
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
 
