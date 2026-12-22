@@ -2,6 +2,7 @@ import pandas as pd
 import os
 import json
 from sqlalchemy import text
+from datetime import datetime
 from data_generator.load_postgres import get_engine
 
 def get_new_transactions(engine, watermark):
@@ -13,9 +14,9 @@ def get_new_transactions(engine, watermark):
 
 def save_raw(df, name):
     os.makedirs("data/raw", exist_ok=True)
-    path = f"data/raw/{name}.parquet"
+    run_ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    path = f"data/raw/{name}_{run_ts}.parquet"
     df.to_parquet(path, index=False)
-    
 
     return path
 
