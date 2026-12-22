@@ -12,6 +12,26 @@ def get_new_transactions(engine, watermark):
 
     return new_txn_df
 
+def get_new_accounts(engine, watermark):
+
+    new_acc_df = pd.read_sql(text("select * from accounts where last_updated_ts > :wm"),
+                             engine, params={"wm": watermark})
+
+    return new_acc_df
+
+def extract_table(name, get_fn, watermark_col):
+    wm = read_watermark(name)
+    print("wm:", wm)
+    df = get_fn(get_engine(), wm)
+    if not df.empty:
+        path = save_raw(df, name)
+        print("path:",path)
+        write_watermark(name, str(df[watermark_col].max()))
+    else:
+        print("No new rows")
+
+    return len(df)
+
 def save_raw(df, name):
     os.makedirs("data/raw", exist_ok=True)
     run_ts = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -20,29 +40,20 @@ def save_raw(df, name):
 
     return path
 
-def read_watermark():
-    file = "data/watermark.json"
+def read_watermark(name):
+    file = f"data/watermark_{name}.json"
     if os.path.exists(file):
         with open(file) as f:
             return json.load(f)["watermark"]
     else:
         return "1900-01-01"
 
-def write_watermark(value):
-    path = "data/watermark.json"
+def write_watermark(name,value):
+    path = f"data/watermark_{name}.json"
     with open(path, "w") as f:
         json.dump({"watermark": value}, f)
 
 if __name__ == "__main__":
-    wm = read_watermark()
-    print("Watermark:", wm)
-    df = get_new_transactions(get_engine(), wm)
-
-    if not df.empty:
-        path = save_raw(df, "transactions")
-        write_watermark(str(df["txn_timestamp"].max()))
-        print(path)
-    else:
-        print("No new rows")
-
-    print(len(df))
+    print(extract_table("transactions", get_new_transactions, "txn_timestamp"))
+    print(extract_table("accounts", get_new_accounts, "last_updated_ts"))
+    
