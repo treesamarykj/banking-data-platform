@@ -9,3 +9,7 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER accounts_set_last_updated
 BEFORE UPDATE ON accounts
 FOR EACH ROW EXECUTE FUNCTION set_last_updated();
+
+CREATE TRIGGER customers_set_last_updated
+BEFORE UPDATE ON customers
+FOR EACH ROW EXECUTE FUNCTION set_last_updated();

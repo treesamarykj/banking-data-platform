@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS customers (
     kyc_status VARCHAR(10),	
     phone VARCHAR(20),
     created_at TIMESTAMP,	
-    date_of_birth DATE
+    date_of_birth DATE,
+    last_updated_ts TIMESTAMP DEFAULT now()
 );
 
 CREATE TABLE IF NOT EXISTS accounts(
