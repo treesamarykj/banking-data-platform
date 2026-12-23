@@ -19,6 +19,12 @@ def get_new_accounts(engine, watermark):
 
     return new_acc_df
 
+def get_new_customers(engine, watermark):
+    new_cust_df = pd.read_sql(text("select * from customers where last_updated_ts > :wm"),
+                             engine, params={"wm": watermark})
+
+    return new_cust_df
+
 def extract_table(name, get_fn, watermark_col):
     wm = read_watermark(name)
     print("wm:", wm)
@@ -56,4 +62,5 @@ def write_watermark(name,value):
 if __name__ == "__main__":
     print(extract_table("transactions", get_new_transactions, "txn_timestamp"))
     print(extract_table("accounts", get_new_accounts, "last_updated_ts"))
+    print(extract_table("customers", get_new_customers, "last_updated_ts"))
     
