@@ -19,9 +19,18 @@ def save_clean(df, name):
 
     return path
 
+def keep_latest(df, key, ts_col):
+    df = df.sort(ts_col, descending=True).unique(subset=[key], keep="first", maintain_order=True)
+
+    return df
+
 if __name__ == "__main__":
 
     df = fix_types(read_raw("transactions"))
     df = remove_duplicates(df)
-    path = save_clean(df,"transactions")
+    path = save_clean(df, "transactions")
     print(path)
+
+    acc = keep_latest(read_raw("accounts"), "account_id", "last_updated_ts")
+    acc_path = save_clean(acc, "accounts")
+    print(acc_path)
