@@ -34,3 +34,8 @@ if __name__ == "__main__":
     acc = keep_latest(read_raw("accounts"), "account_id", "last_updated_ts")
     acc_path = save_clean(acc, "accounts")
     print(acc_path)
+
+    cust_df = keep_latest(read_raw("customers"), "customer_id", "last_updated_ts")
+    cust_path  = save_clean(cust_df, "customers")
+    print(cust_path)
+    print(cust_df.shape)
